@@ -95,6 +95,3 @@ export const setupUserPostRealationship = () => {
 
 export default Post
 
-// Post.sync({alter : true})
-//     .then(console.log('Post table created'))
-//     .catch(error => console.log(`Post table failed : ${error}`))

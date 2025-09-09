@@ -9,11 +9,3 @@ export const socketService = (io, socket) => {
     })
 }
 
-// export const socketService = (io, socket) => {
-//     socket.on('message', (msg) => {
-//         io.emit('message', msg)
-//     })
-//     socket.on('disconnect:', () => {
-//         console.log('User disconnected:', socket.id)
-// })
-// }

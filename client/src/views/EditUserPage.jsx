@@ -10,7 +10,7 @@ export const EditUserPage = (props) =>{
     const {user, setUser} = props
     const navigate = useNavigate()
     const {id} = useParams()
-
+    
     useEffect(() => {
         const sessionId = Cookies.get('sessionId')
         getProfile()
@@ -123,6 +123,7 @@ export const EditUserPage = (props) =>{
                 />
                 {errors?.username && <p>{errors.username}</p>}
             </label>
+
 
             <label>
                 Email

@@ -72,6 +72,3 @@ export const setupPostToCommentRelationship =() =>{
 
 
 export default Comments
-// Comments.sync({alter:true})
-// .then(console.log("comments table created"))
-// .catch(error => console.log(`comment table failed: ${error}`))

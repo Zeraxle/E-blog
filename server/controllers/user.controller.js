@@ -8,7 +8,7 @@ import { setupUserPostRealationship } from '../models/post.model.js'
 
 export const findUserById = async (req, res, next) => {
     try {
-        const { id } = req.params; // Get the user ID from the request parameters
+        const { id } = req.params; 
 
         const foundUser = await User.findByPk(id, {
             include: [{
@@ -31,20 +31,19 @@ export const findUserById = async (req, res, next) => {
 
             }
         ],
-            logging: console.log // Enable logging to see the SQL query in the console
+            logging: console.log 
         });
         
 
-        // Check if the user was found
         if (!foundUser) {
             return res.status(404).json({ message: 'User not found' });
         }
 
-        // Return the found user along with their posts
+
         res.status(200).json(foundUser);
     } catch (error) {
-        // Handle any errors and return a 400 status with the error message
-        console.error(error); // Log the error for debugging
+
+        console.error(error);
         res.status(400).json({ error: 'An error occurred while fetching the user.' });
     }
 };
@@ -96,11 +95,6 @@ export const findAllPostsByUser = async(req,res,next) =>{
         const {userId} = req.params
         const findAllUsersPosts = await Post.findAll({
             where: {userId : userId},
-            // include :[
-            //     {
-            //         model : Post
-            //     }
-            // ]
         })
         res.status(200).json(findAllUsersPosts)
     }catch (error){res.status(400).json(error)}

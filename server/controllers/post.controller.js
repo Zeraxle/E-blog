@@ -61,6 +61,7 @@ export const updatePost = async (req, res, next) => {
         if(!foundPost) {
             return (res.status(404).json({message : 'Post not found'}))
         }
+        foundPost.name = updatedPost.name
         foundPost.category = updatedPost.category
         foundPost.rating = updatedPost.rating
         foundPost.description = updatedPost.description
@@ -112,10 +113,6 @@ export const findAllCommmentsForPost = async(req,res,next) =>{
                     include:[{
                         model: User, 
                         as : 'user'}],
-                    // include: {
-                    //     model: Comments,
-                    //     as : 'replies'
-                    // },
                     order: [['createdAt', 'ASC']]
                 }
             ],
@@ -128,7 +125,6 @@ export const findAllCommmentsForPost = async(req,res,next) =>{
 
 export const findAllTvshowPosts = async (req,res,next) =>{
     try{
-        console.log("gotttittt")
         const allTvShowPosts = await Post.findAll({
             where : 
             {category : 'Tvshow'},
@@ -148,7 +144,6 @@ export const findAllTvshowPosts = async (req,res,next) =>{
 
 export const findAllMoviePosts = async (req,res,next) =>{
     try{
-        console.log("gotttittt")
         const allTvMoviePosts = await Post.findAll({
             where : 
             {category : 'Movie'},
@@ -202,7 +197,6 @@ export const findAllUserWholikedPost = async (req,res,next) =>{
             }
         })
 
-        console.log(userIds)
         res.status(200).json(UserWhoLikedPost)
     }
     catch(error){ res.status(400).json(error)

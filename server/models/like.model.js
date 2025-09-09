@@ -22,28 +22,25 @@ export const Like = sequelize.define('likes', {
 export const LikestoUserandPostRelationship = () =>{
 
     User.belongsToMany(Post, {
-        through: Like,      // Use Like as the join table
+        through: Like,      
         foreignKey: 'userId',
         otherKey: 'postId',
-        as: 'likedPosts'    // Alias for posts a user has liked
+        as: 'likedPosts'   
     });
 
     Post.belongsToMany(User, {
-        through: Like,      // Use Like as the join table
+        through: Like,     
         foreignKey: 'postId',
         otherKey: 'userId',
-        as: 'likers'        // Alias for users who have liked the post
+        as: 'likers'      
     });
     
     
 
-    // User.belongsToMany(Post, { through: Like, foreignKey: 'userid' });
-    // Post.belongsToMany(User, { through: Like, foreignKey: 'postid'});
+
 
 }
 
-// Like.sync({alter : true})
-//     .then(console.log('Like table created'))
-//     .catch(error => console.log(`Like table failed : ${error}`))
+
 
 export default Like
